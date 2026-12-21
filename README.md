@@ -17,8 +17,8 @@
 </p>
 
 <p align="center">
-  <img src="docs/screenshots/bugun.png" width="19%" alt="Bugün ekranı">
-  <img src="docs/screenshots/kesintiler.png" width="19%" alt="Kesintiler">
+  <img src="docs/screenshots/bugun-ekrani.png" width="19%" alt="Bugün ekranı">
+  <img src="docs/screenshots/kesintiler-ekrani.png" width="19%" alt="Kesintiler">
   <img src="docs/screenshots/harita.png" width="19%" alt="Harita">
   <img src="docs/screenshots/namaz.png" width="19%" alt="Namaz vakitleri">
   <img src="docs/screenshots/kesfet.png" width="19%" alt="Keşfet">
