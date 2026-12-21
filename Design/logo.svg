@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <!-- Oney — Kıyı: Ünye's shore in a circle. Sunset, the Black Sea, and the grey magnetic sand. -->
+  <rect width="1024" height="1024" fill="#F4EFE6"/>
+  <defs><clipPath id="c"><circle cx="512" cy="512" r="340"/></clipPath></defs>
+  <g clip-path="url(#c)">
+    <rect width="1024" height="1024" fill="#F4EFE6"/>
+    <circle cx="512" cy="468" r="104" fill="#D9683A"/>
+    <path d="M-16 524 Q56 490 128 524 T272 524 T416 524 T560 524 T704 524 T848 524 T992 524 T1136 524 L1136 1024 L-16 1024 Z" fill="#2E8C99"/>
+    <path d="M-40 704 Q68 660 176 704 T392 704 T608 704 T824 704 T1040 704 T1256 704 L1256 1024 L-40 1024 Z" fill="#4B4A47"/>
+  </g>
+  <circle cx="512" cy="512" r="340" fill="none" stroke="#0B4F5E" stroke-width="18"/>
+</svg>

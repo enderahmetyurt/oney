@@ -1,0 +1,58 @@
+name: Oney
+options:
+  bundleIdPrefix: com.example.oney
+  deploymentTarget:
+    iOS: "18.0"
+settings:
+  base:
+    SWIFT_VERSION: "6.0"
+    MARKETING_VERSION: "0.1.0"
+    CURRENT_PROJECT_VERSION: "1"
+targets:
+  Oney:
+    type: application
+    platform: iOS
+    sources: [Sources, Resources]
+    dependencies:
+      - target: OneyWidget
+    info:
+      path: Sources/Info.plist
+      properties:
+        UILaunchScreen:
+          UIColorName: LaunchBackground
+        CFBundleURLTypes:
+          - CFBundleURLName: com.example.oney.app
+            CFBundleURLSchemes: [oney]
+        BGTaskSchedulerPermittedIdentifiers: [com.example.oney.app.outages]
+        UIBackgroundModes: [fetch]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.example.oney.app
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_CFBundleDisplayName: "Oney"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        INFOPLIST_KEY_UISupportedInterfaceOrientations: UIInterfaceOrientationPortrait
+        INFOPLIST_KEY_NSLocationWhenInUseUsageDescription: "Haritada yakınındaki yerleri göstermek için konumunu kullanırız. Konum cihazından çıkmaz."
+        INFOPLIST_KEY_CFBundleDevelopmentRegion: tr
+        TARGETED_DEVICE_FAMILY: "1"
+  OneyWidget:
+    type: app-extension
+    platform: iOS
+    sources:
+      - Widget
+      - Sources/App/Theme.swift
+      - Sources/Services/HTTP.swift
+      - Sources/Services/WeatherService.swift
+      - Sources/Services/PharmacyService.swift
+    info:
+      path: Widget/Info.plist
+      properties:
+        CFBundleDisplayName: Oney
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.widgetkit-extension
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.example.oney.app.widget
+        SKIP_INSTALL: YES
+        TARGETED_DEVICE_FAMILY: "1"
+        INFOPLIST_KEY_CFBundleDevelopmentRegion: tr

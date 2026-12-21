@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <!-- Oney: a hazelnut whose husk is Ünye Castle's battlements, rising from the Black Sea at sunset. -->
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0B4F5E"/>
+      <stop offset="0.62" stop-color="#1F7682"/>
+      <stop offset="1" stop-color="#0B4F5E"/>
+    </linearGradient>
+    <radialGradient id="sun" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#F7E3B5"/>
+      <stop offset="0.7" stop-color="#EBC27F"/>
+      <stop offset="1" stop-color="#E0A25A"/>
+    </radialGradient>
+    <linearGradient id="nut" x1="0.2" y1="0" x2="0.8" y2="1">
+      <stop offset="0" stop-color="#A86A35"/>
+      <stop offset="0.55" stop-color="#7E4A22"/>
+      <stop offset="1" stop-color="#5A3215"/>
+    </linearGradient>
+    <linearGradient id="husk" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#5E9E6C"/>
+      <stop offset="1" stop-color="#3E7D4F"/>
+    </linearGradient>
+    <clipPath id="nutClip">
+      <path d="M512 318 C640 340 736 448 736 584 C736 716 636 800 512 800 C388 800 288 716 288 584 C288 448 384 340 512 318 Z"/>
+    </clipPath>
+  </defs>
+
+  <rect width="1024" height="1024" fill="url(#sky)"/>
+
+  <!-- setting sun behind -->
+  <circle cx="512" cy="560" r="300" fill="url(#sun)"/>
+
+  <!-- nut body -->
+  <path d="M512 318 C640 340 736 448 736 584 C736 716 636 800 512 800 C388 800 288 716 288 584 C288 448 384 340 512 318 Z" fill="url(#nut)"/>
+  <!-- nut shading & highlight -->
+  <g clip-path="url(#nutClip)">
+    <path d="M560 470 C660 520 690 640 640 760 L760 800 L760 400 Z" fill="#000" opacity="0.10"/>
+    <ellipse cx="400" cy="600" rx="34" ry="92" fill="#FFF" opacity="0.22" transform="rotate(16 400 600)"/>
+  </g>
+
+  <!-- husk = castle battlements -->
+  <path d="M262 500
+           L262 352 L336 352 L336 398
+           L388 398 L388 300 L462 300 L462 398
+           L562 398 L562 300 L636 300 L636 398
+           L688 398 L688 352 L762 352 L762 500
+           Q737 526 712 500 Q687 474 662 500 Q637 526 612 500 Q587 474 562 500
+           Q537 526 512 500 Q487 474 462 500 Q437 526 412 500 Q387 474 362 500
+           Q337 526 312 500 Q287 474 262 500 Z"
+        fill="url(#husk)"/>
+  <!-- gate arch in the wall -->
+  <path d="M484 470 L484 432 A28 28 0 0 1 540 432 L540 470 Z" fill="#2B5A39"/>
+  <!-- stone joints -->
+  <g stroke="#2B5A39" stroke-width="5" opacity="0.45">
+    <line x1="262" y1="440" x2="470" y2="440"/>
+    <line x1="554" y1="440" x2="762" y2="440"/>
+    <line x1="425" y1="340" x2="425" y2="398"/>
+    <line x1="599" y1="340" x2="599" y2="398"/>
+  </g>
+  <!-- flag on the right tower -->
+  <line x1="599" y1="300" x2="599" y2="236" stroke="#F4EFE6" stroke-width="8" stroke-linecap="round"/>
+  <path d="M603 238 L655 254 L603 272 Z" fill="#F4EFE6"/>
+
+  <!-- the Black Sea -->
+  <path d="M0 742 Q64 712 128 742 T256 742 T384 742 T512 742 T640 742 T768 742 T896 742 T1024 742 L1024 1024 L0 1024 Z" fill="#0E5F6E"/>
+  <path d="M0 800 Q64 770 128 800 T256 800 T384 800 T512 800 T640 800 T768 800 T896 800 T1024 800 L1024 1024 L0 1024 Z" fill="#0B4F5E"/>
+  <path d="M0 872 Q64 842 128 872 T256 872 T384 872 T512 872 T640 872 T768 872 T896 872 T1024 872 L1024 1024 L0 1024 Z" fill="#083E4A"/>
+  <path d="M-32 742 Q32 712 96 742" stroke="#7FC4C4" stroke-width="0" fill="none"/>
+  <path d="M0 742 Q64 712 128 742 T256 742 T384 742 T512 742 T640 742 T768 742 T896 742 T1024 742" stroke="#7FC4C4" stroke-width="8" fill="none" opacity="0.7"/>
+  <path d="M0 800 Q64 770 128 800 T256 800 T384 800 T512 800 T640 800 T768 800 T896 800 T1024 800" stroke="#7FC4C4" stroke-width="6" fill="none" opacity="0.4"/>
+</svg>
