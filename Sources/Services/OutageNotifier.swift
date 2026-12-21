@@ -18,7 +18,7 @@ enum OutagePrefs {
 /// - a "new cut announced" alert when a background refresh finds one it has not seen,
 /// - a reminder one hour before each cut, scheduled on the phone.
 enum OutageNotifier {
-    static let refreshTask = "com.example.oney.app.outages"
+    static let refreshTask = "com.enderyurt.oney.outages"
     private static let seenKey = "outages.seen"
     private static let reminderPrefix = "outage-reminder/"
 

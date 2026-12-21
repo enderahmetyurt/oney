@@ -97,7 +97,7 @@ cd oney && xcodegen generate && open Oney.xcodeproj
 
 Xcode proje dosyası repoda yok; `project.yml`'den XcodeGen ile üretiliyor. Yeni bir dosya eklediğinde `xcodegen generate` komutunu yeniden çalıştır.
 
-Kendi telefonunda çalıştırmak için `project.yml` içinde geçen `com.example.oney` kimliklerini (uygulama, widget ve arka plan görevi) kendi alan adınla değiştir, sonra Xcode'da **Signing & Capabilities** bölümünden kendi takımını seç.
+Kendi telefonunda çalıştırmak için `project.yml` içinde geçen `com.enderyurt.oney` kimliklerini (uygulama, widget ve arka plan görevi) kendi alan adınla değiştir, sonra Xcode'da **Signing & Capabilities** bölümünden kendi takımını seç.
 
 ## Proje yapısı
 
