@@ -6,7 +6,7 @@ enum HTTP {
         config.requestCachePolicy = .returnCacheDataElseLoad
         config.urlCache = URLCache(memoryCapacity: 20_000_000, diskCapacity: 100_000_000)
         config.timeoutIntervalForRequest = 30
-        config.httpAdditionalHeaders = ["User-Agent": "Oney/0.1 (iOS; Ünye city app)"]
+        config.httpAdditionalHeaders = ["User-Agent": "Oney/0.2 (iOS; Ünye city app)"]
         return URLSession(configuration: config)
     }()
 
