@@ -3,7 +3,7 @@ import SwiftUI
 import UserNotifications
 
 enum DailyRoute: Hashable {
-    case prayer, hazelnut, markets, transit, notifications
+    case prayer, hazelnut, markets, transit, notifications, about
 }
 
 extension View {
@@ -16,6 +16,7 @@ extension View {
             case .markets: MarketsView()
             case .transit: TransitView()
             case .notifications: NotificationSettingsView()
+            case .about: AboutView()
             }
         }
     }

@@ -46,11 +46,14 @@ struct TodayView: View {
                     .accessibilityLabel("Bildirimler")
                 }
                 ToolbarItem(placement: .topBarTrailing) {
-                    Image("Logo")
-                        .resizable()
-                        .frame(width: 34, height: 34)
-                        .clipShape(.rect(cornerRadius: 9))
-                        .accessibilityLabel("Oney")
+                    NavigationLink(value: DailyRoute.about) {
+                        Image("Logo")
+                            .renderingMode(.original)
+                            .resizable()
+                            .frame(width: 34, height: 34)
+                            .clipShape(.rect(cornerRadius: 9))
+                    }
+                    .accessibilityLabel("Hakkında")
                 }
             }
             .navigationDestination(for: WPPost.self) { PostDetailView(post: $0) }
