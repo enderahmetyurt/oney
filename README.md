@@ -39,6 +39,7 @@ Adı Ünye'den, renkleri Ünye'nin kıyısından geliyor: gün batımı turuncus
 - **Nöbetçi eczane:** bugünün nöbetçileri, tek dokunuşla arama ve yol tarifi.
 - **Elektrik ve su kesintileri:** planlı kesintiler; mahalleni seçersen yalnızca seni ilgilendirenler.
 - **Namaz vakitleri:** sıradaki vakte kalan süre ve günün altı vakti.
+- **Döviz ve altın:** dolar, euro, gram altın; Tümü'nde çeyrek, yarım, tam ve cumhuriyet altını.
 - **Fındık fiyatı:** borsanın günlük bülteninden tombul kabuklu fındığın ağırlıklı ortalaması.
 - **Pazar ve dolmuş:** bugün kurulan pazar ve girdiğin hatlarda sıradaki dolmuş.
 - **Kendi düzenin:** bölümleri sürükleyip sırala, istemediğini çıkar, sonra geri ekle.
@@ -72,6 +73,7 @@ Oney'in kendi sunucusu yok. Her şey doğrudan telefondan kaynağına soruluyor 
 | Elektrik kesintileri | [YEDAŞ](https://www.yesilirmakedas.com/planli-kesinti) | Sitenin kendi kullandığı adres |
 | Su kesintileri | [OSKİ](https://oski.gov.tr/sukesintileri/) | Sayfa okunuyor (HTML) |
 | Namaz vakitleri | [ezanvakti.emushaf.net](https://ezanvakti.emushaf.net/vakitler/9783) | Diyanet vakitlerini yayınlayan üçüncü taraf servis |
+| Döviz ve altın | [Trunçgil Finans](https://finans.truncgil.com) | Ücretsiz, anahtarsız API; en sık saatte bir |
 | Fındık fiyatı | [Ordu Ticaret Borsası](https://www.ordutb.org.tr/) | Günlük PDF bülten okunuyor |
 | Haritadaki yerler, mahalleler | [OpenStreetMap](https://www.openstreetmap.org) | Uygulamayla birlikte geliyor, `scripts/update_places.sh` ile yenileniyor |
 | Pazar yerleri | Belediye ve basın haberleri | Uygulamada düzenlenebilir |

@@ -13,6 +13,8 @@ struct TodayView: View {
     @State private var prayerDays: [PrayerDay]?
     @State private var hazelnut: HazelnutBulletin?
     @State private var hazelnutFailed = false
+    @State private var rates: Rates?
+    @State private var ratesFailed = false
     @AppStorage(TodayLayout.key) private var layout = TodayLayout()
     @State private var editingLayout = false
 
@@ -100,6 +102,7 @@ struct TodayView: View {
             }
         case .hourly: if let weather { HourlyStrip(weather: weather) }
         case .sea: if let sea { SeaCard(sea: sea) }
+        case .rates: RatesCard(rates: rates, failed: ratesFailed)
         case .hazelnut: HazelnutCard(bulletin: hazelnut, failed: hazelnutFailed)
         case .announcements: if !announcements.isEmpty { announcementsCard }
         }
@@ -138,6 +141,7 @@ struct TodayView: View {
         let needsS = shown.contains(.sea) && !(onlyMissing && sea != nil)
         let needsA = shown.contains(.announcements) && !(onlyMissing && !announcements.isEmpty)
         let needsH = shown.contains(.hazelnut)
+        let needsR = shown.contains(.rates)
         async let w: Void = needsW ? loadWeather() : ()
         async let p: Void = needsP ? loadPharmacies() : ()
         async let s: Void = needsS ? loadSea() : ()
@@ -147,7 +151,8 @@ struct TodayView: View {
         async let o: Void = loadOutages(force: !onlyMissing)
         async let n: Void = loadPrayer()
         async let h: Void = needsH ? loadHazelnut(force: !onlyMissing) : ()
-        _ = await (w, p, s, a, o, n, h)
+        async let r: Void = needsR ? loadRates(force: !onlyMissing) : ()
+        _ = await (w, p, s, a, o, n, h, r)
         // Top up queued ezan / sea notifications while the app is open.
         DailyNotifier.refreshInBackground()
     }
@@ -165,6 +170,14 @@ struct TodayView: View {
         guard !Task.isCancelled else { return }
         hazelnut = b ?? hazelnut
         hazelnutFailed = hazelnut == nil
+    }
+
+    private func loadRates(force: Bool) async {
+        if rates == nil { rates = RatesService.cached }
+        let r = await RatesService.rates(force: force)
+        guard !Task.isCancelled else { return }
+        rates = r ?? rates
+        ratesFailed = rates == nil
     }
 
     private func loadOutages(force: Bool) async {

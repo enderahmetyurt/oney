@@ -2,7 +2,7 @@ import SwiftUI
 
 /// The cards on Bugün, in their default order.
 enum TodaySection: String, CaseIterable, Identifiable, Sendable {
-    case weather, pharmacy, outages, local, prayer, rain, hourly, sea, hazelnut, announcements
+    case weather, pharmacy, outages, local, prayer, rain, hourly, sea, rates, hazelnut, announcements
 
     var id: String { rawValue }
 
@@ -16,6 +16,7 @@ enum TodaySection: String, CaseIterable, Identifiable, Sendable {
         case .rain: "Yağış"
         case .hourly: "Saatlik tahmin"
         case .sea: "Deniz durumu"
+        case .rates: "Döviz ve altın"
         case .hazelnut: "Fındık fiyatı"
         case .announcements: "Belediye duyuruları"
         }
@@ -31,6 +32,7 @@ enum TodaySection: String, CaseIterable, Identifiable, Sendable {
         case .rain: "umbrella.fill"
         case .hourly: "clock.fill"
         case .sea: "water.waves"
+        case .rates: "turkishlirasign.circle.fill"
         case .hazelnut: "leaf.fill"
         case .announcements: "megaphone.fill"
         }

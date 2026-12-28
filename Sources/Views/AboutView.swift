@@ -18,6 +18,7 @@ struct AboutView: View {
         .init(title: "Elektrik kesintileri", name: "YEDAŞ", symbol: "bolt.slash.fill", url: "https://www.yesilirmakedas.com/planli-kesinti"),
         .init(title: "Su kesintileri", name: "OSKİ", symbol: "drop.fill", url: "https://oski.gov.tr/sukesintileri/"),
         .init(title: "Namaz vakitleri", name: "Diyanet vakitleri, ezanvakti.emushaf.net", symbol: "moon.stars.fill", url: "https://ezanvakti.emushaf.net/vakitler/9783"),
+        .init(title: "Döviz ve altın", name: "Trunçgil Finans", symbol: "turkishlirasign.circle.fill", url: "https://finans.truncgil.com"),
         .init(title: "Fındık fiyatı", name: "Ordu Ticaret Borsası", symbol: "leaf.fill", url: "https://www.ordutb.org.tr/"),
         .init(title: "Haritadaki yerler", name: "© OpenStreetMap katkıcıları, ODbL", symbol: "map.fill", url: "https://www.openstreetmap.org/copyright"),
     ]
