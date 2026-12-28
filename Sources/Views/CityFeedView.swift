@@ -1,11 +1,21 @@
 import SwiftUI
 
 struct CityFeedView: View {
+    /// Feeds older than this are fetched again when the screen comes back into view.
+    private static let maxAge: TimeInterval = 60 * 60
+
+    private struct RefreshTrigger: Equatable {
+        let feed: Feed
+        let isActive: Bool
+    }
+
+    @Environment(\.scenePhase) private var scenePhase
     @State private var feed: Feed = .haberler
     @State private var posts: [Feed: [WPPost]] = [:]
     @State private var pages: [Feed: Int] = [:]
+    @State private var lastLoaded: [Feed: Date] = [:]
+    @State private var failed: Set<Feed> = []
     @State private var loading = false
-    @State private var error = false
 
     var body: some View {
         NavigationStack {
@@ -21,11 +31,11 @@ struct CityFeedView: View {
 
                 Section {
                     let items = posts[feed] ?? []
-                    if items.isEmpty && loading {
-                        ProgressView().frame(maxWidth: .infinity)
-                    } else if items.isEmpty && error {
+                    if items.isEmpty && failed.contains(feed) {
                         ContentUnavailableView("Yüklenemedi", systemImage: "wifi.slash",
                                                description: Text("unye.bel.tr şu an cevap vermiyor."))
+                    } else if posts[feed] == nil {
+                        ProgressView().frame(maxWidth: .infinity)
                     } else {
                         ForEach(items) { post in
                             NavigationLink(value: post) {
@@ -44,19 +54,40 @@ struct CityFeedView: View {
             .navigationTitle(feed.title)
             .navigationDestination(for: WPPost.self) { PostDetailView(post: $0) }
             .refreshable { await reload() }
-            .task(id: feed) { if posts[feed] == nil { await reload() } }
+            // Runs on appearance, on feed change and when the app becomes active again.
+            .task(id: RefreshTrigger(feed: feed, isActive: scenePhase == .active)) {
+                if scenePhase == .active { await reloadIfStale() }
+            }
         }
     }
 
+    private func reloadIfStale() async {
+        if let last = lastLoaded[feed], Date.now.timeIntervalSince(last) < Self.maxAge { return }
+        await reload()
+    }
+
     private func reload() async {
+        let current = feed // the selection may change while the request is in flight
         loading = true
         defer { loading = false }
+        failed.remove(current)
         do {
-            posts[feed] = try await BelediyeService.posts(feed)
-            pages[feed] = 1
-            error = false
+            posts[current] = try await BelediyeService.posts(current)
+            pages[current] = 1
+            lastLoaded[current] = .now
         } catch {
-            self.error = true
+            // Cancelled by a feed or tab switch: not a failure.
+            guard !Task.isCancelled else { return }
+            guard (posts[current] ?? []).isEmpty else { return }
+            // Show the saved response; lastLoaded stays unset so the next appearance tries again.
+            let saved = try? await BelediyeService.posts(current, fresh: false)
+            guard !Task.isCancelled else { return }
+            if let saved {
+                posts[current] = saved
+                pages[current] = 1
+            } else {
+                failed.insert(current)
+            }
         }
     }
 

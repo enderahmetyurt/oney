@@ -110,7 +110,9 @@ enum GuideCategory: Int, CaseIterable, Identifiable, Sendable {
 enum BelediyeService {
     private static let base = "https://www.unye.bel.tr/wp-json/wp/v2/"
 
-    static func posts(_ feed: Feed, page: Int = 1, perPage: Int = 20) async throws -> [WPPost] {
+    /// The site sends `max-age=31536000`, so feeds skip the local cache unless `fresh` is false
+    /// (used to show the last saved response when the site can't be reached).
+    static func posts(_ feed: Feed, page: Int = 1, perPage: Int = 20, fresh: Bool = true) async throws -> [WPPost] {
         let q = feed.query
         var items: [URLQueryItem] = [
             .init(name: "per_page", value: "\(perPage)"),
@@ -119,7 +121,7 @@ enum BelediyeService {
             .init(name: "_fields", value: "id,date,link,title,excerpt,content,_links,_embedded"),
         ]
         if let (tax, ids) = q.filter { items.append(.init(name: tax, value: ids)) }
-        return try await fetch(path: q.path, items: items)
+        return try await fetch(path: q.path, items: items, fresh: fresh)
     }
 
     static func guide(_ category: GuideCategory) async throws -> [WPPost] {
@@ -128,12 +130,12 @@ enum BelediyeService {
             .init(name: "per_page", value: "50"),
             .init(name: "_embed", value: "wp:featuredmedia"),
             .init(name: "_fields", value: "id,date,link,title,excerpt,content,_links,_embedded"),
-        ])
+        ], fresh: false)
     }
 
-    private static func fetch(path: String, items: [URLQueryItem]) async throws -> [WPPost] {
+    private static func fetch(path: String, items: [URLQueryItem], fresh: Bool) async throws -> [WPPost] {
         var c = URLComponents(string: base + path)!
         c.queryItems = items
-        return try await HTTP.get([WPPost].self, from: c.url!)
+        return try await HTTP.get([WPPost].self, from: c.url!, fresh: fresh)
     }
 }

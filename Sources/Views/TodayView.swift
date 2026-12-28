@@ -164,7 +164,13 @@ struct TodayView: View {
     }
 
     private func loadAnnouncements() async {
-        if let a = try? await BelediyeService.posts(.duyurular, perPage: 4) { announcements = a }
+        if let a = try? await BelediyeService.posts(.duyurular, perPage: 4) {
+            announcements = a
+            return
+        }
+        // Site unreachable and nothing on screen: show the last saved response.
+        guard !Task.isCancelled, announcements.isEmpty else { return }
+        if let saved = try? await BelediyeService.posts(.duyurular, perPage: 4, fresh: false) { announcements = saved }
     }
 }
 
