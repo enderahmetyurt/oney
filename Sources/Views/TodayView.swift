@@ -13,56 +13,21 @@ struct TodayView: View {
     @State private var prayerDays: [PrayerDay]?
     @State private var hazelnut: HazelnutBulletin?
     @State private var hazelnutFailed = false
+    @AppStorage(TodayLayout.key) private var layout = TodayLayout()
+    @State private var editingLayout = false
 
     var body: some View {
         NavigationStack(path: $path) {
             ScrollView {
                 VStack(spacing: 16) {
-                    if let weather {
-                        WeatherCard(weather: weather)
-                    } else if failed {
-                        ContentUnavailableView("Hava durumu alınamadı", systemImage: "wifi.slash",
-                                               description: Text("Aşağı çekip yenile."))
-                    } else {
-                        // Quiet placeholders instead of a spinner while the forecast loads.
-                        RoundedRectangle(cornerRadius: 24)
-                            .fill(Theme.sky(isDay: true))
-                            .frame(height: 236)
-                        RoundedRectangle(cornerRadius: 20)
-                            .fill(Theme.card)
-                            .frame(height: 140)
-                    }
+                    ForEach(layout.visible) { card(for: $0) }
 
-                    PharmacyCard(pharmacies: pharmacies, failed: pharmacyFailed)
-
-                    OutageCard(outages: outages, failed: outageFailed)
-
-                    TodayLocalCard()
-
-                    PrayerCard(days: prayerDays)
-
-                    if let weather {
-                        RainCard(weather: weather)
-                        HourlyStrip(weather: weather)
-                    }
-
-                    if let sea { SeaCard(sea: sea) }
-
-                    HazelnutCard(bulletin: hazelnut, failed: hazelnutFailed)
-
-                    if !announcements.isEmpty {
-                        VStack(alignment: .leading, spacing: 0) {
-                            SectionHeader(title: "Belediyeden son duyurular")
-                            ForEach(announcements.prefix(4)) { post in
-                                NavigationLink(value: post) {
-                                    PostRow(post: post, showsImage: false)
-                                        .padding(.vertical, 10)
-                                }
-                                .buttonStyle(.plain)
-                                if post != announcements.prefix(4).last { WaveDivider() }
-                            }
+                    if layout.visible.isEmpty {
+                        ContentUnavailableView {
+                            Label("Ekran boş", systemImage: "rectangle.stack")
+                        } actions: {
+                            Button("Bölüm ekle") { editingLayout = true }
                         }
-                        .card()
                     }
                 }
                 .padding()
@@ -70,6 +35,10 @@ struct TodayView: View {
             .background(Theme.background)
             .navigationTitle(greeting)
             .toolbar {
+                ToolbarItem(placement: .topBarTrailing) {
+                    Button { editingLayout = true } label: { Image(systemName: "slider.horizontal.3") }
+                        .accessibilityLabel("Bölümleri düzenle")
+                }
                 ToolbarItem(placement: .topBarTrailing) {
                     NavigationLink(value: DailyRoute.notifications) {
                         Image(systemName: "bell")
@@ -92,7 +61,60 @@ struct TodayView: View {
             // Runs on every appearance; only fetches what is still missing
             // (a tab switch cancels in-flight requests).
             .task { await load(onlyMissing: true) }
+            // A card that was just added may have no data yet.
+            .sheet(isPresented: $editingLayout, onDismiss: { Task { await load(onlyMissing: true) } }) {
+                TodayLayoutEditor()
+            }
         }
+    }
+
+    @ViewBuilder
+    private func card(for section: TodaySection) -> some View {
+        switch section {
+        case .weather:
+            if let weather {
+                WeatherCard(weather: weather)
+            } else if failed {
+                ContentUnavailableView("Hava durumu alınamadı", systemImage: "wifi.slash",
+                                       description: Text("Aşağı çekip yenile."))
+            } else {
+                // Quiet placeholders instead of a spinner while the forecast loads.
+                RoundedRectangle(cornerRadius: 24)
+                    .fill(Theme.sky(isDay: true))
+                    .frame(height: 236)
+            }
+        case .pharmacy: PharmacyCard(pharmacies: pharmacies, failed: pharmacyFailed)
+        case .outages: OutageCard(outages: outages, failed: outageFailed)
+        case .local: TodayLocalCard()
+        case .prayer: PrayerCard(days: prayerDays)
+        case .rain:
+            if let weather {
+                RainCard(weather: weather)
+            } else if !failed {
+                RoundedRectangle(cornerRadius: 20)
+                    .fill(Theme.card)
+                    .frame(height: 140)
+            }
+        case .hourly: if let weather { HourlyStrip(weather: weather) }
+        case .sea: if let sea { SeaCard(sea: sea) }
+        case .hazelnut: HazelnutCard(bulletin: hazelnut, failed: hazelnutFailed)
+        case .announcements: if !announcements.isEmpty { announcementsCard }
+        }
+    }
+
+    private var announcementsCard: some View {
+        VStack(alignment: .leading, spacing: 0) {
+            SectionHeader(title: "Belediyeden son duyurular")
+            ForEach(announcements.prefix(4)) { post in
+                NavigationLink(value: post) {
+                    PostRow(post: post, showsImage: false)
+                        .padding(.vertical, 10)
+                }
+                .buttonStyle(.plain)
+                if post != announcements.prefix(4).last { WaveDivider() }
+            }
+        }
+        .card()
     }
 
     private var greeting: String {
@@ -106,16 +128,22 @@ struct TodayView: View {
 
     /// Each card fills in as soon as its own source answers; a slow source never holds up the rest.
     private func load(onlyMissing: Bool = false) async {
-        let (hasW, hasP, hasS, hasA) = (weather != nil, pharmacies != nil, sea != nil, !announcements.isEmpty)
-        async let w: Void = (onlyMissing && hasW) ? () : loadWeather()
-        async let p: Void = (onlyMissing && hasP) ? () : loadPharmacies()
-        async let s: Void = (onlyMissing && hasS) ? () : loadSea()
-        async let a: Void = (onlyMissing && hasA) ? () : loadAnnouncements()
+        // Removed cards don't fetch. Outages and prayer times always load: notifications use them.
+        let shown = Set(layout.visible)
+        let needsW = !shown.isDisjoint(with: [.weather, .rain, .hourly]) && !(onlyMissing && weather != nil)
+        let needsP = shown.contains(.pharmacy) && !(onlyMissing && pharmacies != nil)
+        let needsS = shown.contains(.sea) && !(onlyMissing && sea != nil)
+        let needsA = shown.contains(.announcements) && !(onlyMissing && !announcements.isEmpty)
+        let needsH = shown.contains(.hazelnut)
+        async let w: Void = needsW ? loadWeather() : ()
+        async let p: Void = needsP ? loadPharmacies() : ()
+        async let s: Void = needsS ? loadSea() : ()
+        async let a: Void = needsA ? loadAnnouncements() : ()
         // Outages: cheap from the cache, so refresh the card on every appearance
         // (the neighbourhood may have changed on the Kesintiler screen).
         async let o: Void = loadOutages(force: !onlyMissing)
         async let n: Void = loadPrayer()
-        async let h: Void = loadHazelnut(force: !onlyMissing)
+        async let h: Void = needsH ? loadHazelnut(force: !onlyMissing) : ()
         _ = await (w, p, s, a, o, n, h)
         // Top up queued ezan / sea notifications while the app is open.
         DailyNotifier.refreshInBackground()

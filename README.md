@@ -41,6 +41,7 @@ Adı Ünye'den, renkleri Ünye'nin kıyısından geliyor: gün batımı turuncus
 - **Namaz vakitleri:** sıradaki vakte kalan süre ve günün altı vakti.
 - **Fındık fiyatı:** borsanın günlük bülteninden tombul kabuklu fındığın ağırlıklı ortalaması.
 - **Pazar ve dolmuş:** bugün kurulan pazar ve girdiğin hatlarda sıradaki dolmuş.
+- **Kendi düzenin:** bölümleri sürükleyip sırala, istemediğini çıkar, sonra geri ekle.
 
 ### 🔔 Bildirimler
 - Seçtiğin vakitlerde **ezan bildirimi**.
